@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+:root {
+    --border: 180 20% 90%;
+    --input: 180 20% 90%;
+    --ring: 184 100% 14%;
+    --background: 180 20% 98%;
+    --foreground: 210 10% 10%;
+
+    --primary: 184 100% 14%;
+    --primary-foreground: 180 20% 98%;
+
+    --secondary: 180 25% 92%;
+    --secondary-foreground: 210 15% 15%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --muted: 180 15% 92%;
+    --muted-foreground: 180 10% 40%;
+
+    --accent: 182 50% 40%;
+    --accent-foreground: 180 20% 98%;
+}
+
+/* Font Face – use same paths as users dashboard; copy fonts into src/assets/fonts if needed */
+@font-face {
+    font-family: 'Hacen';
+    src: url('/src/assets/fonts/Cairo/Cairo-VariableFont_slnt,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/src/assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Hacen';
+    src: url('/src/assets/fonts/Hacen/alfont_com_Hacen-Maghreb-Bd.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-arabic: 'Hacen', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --color-primary: hsl(var(--primary));
+    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-accent: hsl(var(--accent));
+    --color-primary-50: #E6F4F4;
+    --color-primary-100: #CCE9E9;
+    --color-primary-200: #99D3D3;
+    --color-primary-300: #66BCBC;
+    --color-primary-400: #339FA1;
+    --color-primary-500: #007D84;
+    --color-primary-600: #00666C;
+    --color-primary-700: #004247;
+    --color-primary-800: #00363A;
+    --color-primary-900: #002326;
+}
+
+@layer base {
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-feature-settings: 'rlig' 1, 'calt' 1;
+    }
+    #root { min-height: 100vh; }
+    [dir='rtl'] {
+        font-family: 'Hacen', 'Inter', system-ui, sans-serif;
+        font-feature-settings: 'rlig' 1, 'calt' 1, 'liga' 1;
+    }
+    [dir='ltr'] {
+        font-family: 'Inter', system-ui, sans-serif;
+        font-feature-settings: 'rlig' 1, 'calt' 1;
+    }
+    [lang='ar'] {
+        font-family: 'Hacen', 'Inter', system-ui, sans-serif !important;
+        font-feature-settings: 'rlig' 1, 'calt' 1, 'liga' 1;
+    }
+    [dir='rtl'] * {
+        font-family: 'Hacen', 'Inter', system-ui, sans-serif;
+    }
+}
+
+@layer utilities {
+    .font-arabic {
+        font-family: 'Hacen', 'Inter', system-ui, sans-serif;
+        font-feature-settings: 'rlig' 1, 'calt' 1, 'liga' 1;
+    }
+    [dir='rtl'] input, [dir='rtl'] textarea, [dir='rtl'] select, [dir='rtl'] button {
+        font-family: 'Hacen', 'Inter', system-ui, sans-serif;
+    }
+    [dir='rtl'] .sidebar-hidden { transform: translateX(100%); }
+    [dir='ltr'] .sidebar-hidden { transform: translateX(-100%); }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f8f9fa; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #f8f9fa; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+* { scrollbar-width: thin; scrollbar-color: #cbd5e1 #f8f9fa; }

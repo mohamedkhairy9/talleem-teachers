@@ -1,0 +1,163 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useFormWithValidation } from '@/utils';
+import { useCheckJoinRequestStatus } from '../hooks/useRegistration';
+import * as yup from 'yup';
+import { FormInput } from '@/globals/components';
+import { Button } from '@/globals/components';
+import { toast } from 'react-toastify';
+import JoinRequestStatusDisplay, { JoinRequestStatusData } from './JoinRequestStatusDisplay';
+import { ROUTE_PATHS } from '@/config';
+
+interface JoinRequestStatusFormProps {
+    onBack: () => void;
+}
+
+const statusCheckSchema = yup.object({
+    input: yup
+        .string()
+        .required('Email or phone number is required')
+        .min(3, 'Please enter a valid email or phone number')
+});
+
+interface StatusCheckFormData {
+    input: string;
+}
+
+const JoinRequestStatusForm: React.FC<JoinRequestStatusFormProps> = ({ onBack }) => {
+    const { t } = useTranslation();
+    const navigate = useNavigate();
+    const { lang } = useParams<{ lang: string }>();
+    const currentLang = lang || 'ar';
+    const statusMutation = useCheckJoinRequestStatus();
+    const [statusData, setStatusData] = useState<JoinRequestStatusData | null>(null);
+    const [lastCheckInput, setLastCheckInput] = useState('');
+
+    const {
+        control,
+        handleSubmit,
+        formState: { errors },
+        reset
+    } = useFormWithValidation<StatusCheckFormData>({
+        schema: statusCheckSchema,
+        defaultValues: { input: '' }
+    });
+
+    const detectInputType = (input: string): { email?: string; national_id?: string } => {
+        if (input.includes('@')) return { email: input };
+        return { national_id: input };
+    };
+
+    const refetchStatus = () => {
+        if (!lastCheckInput.trim()) return;
+        const requestData = detectInputType(lastCheckInput.trim());
+        statusMutation.mutate(requestData, {
+            onSuccess: (response: unknown) => {
+                const res = response as { data?: JoinRequestStatusData };
+                setStatusData((res?.data ?? res) as JoinRequestStatusData);
+            }
+        });
+    };
+
+    const onSubmit = async (data: StatusCheckFormData) => {
+        const input = data.input.trim();
+        setLastCheckInput(input);
+        const requestData = detectInputType(input);
+
+        statusMutation.mutate(requestData, {
+            onSuccess: (response: unknown) => {
+                const res = response as { data?: JoinRequestStatusData };
+                setStatusData((res?.data ?? res) as JoinRequestStatusData);
+                toast.success(t('auth.status_check_success', 'Status retrieved successfully'));
+            },
+            onError: (error: { message?: string }) => {
+                const errorMessage = error?.message || t('auth.status_check_error', 'Error checking status. Please try again.');
+                toast.error(errorMessage);
+                setStatusData(null);
+            }
+        });
+    };
+
+    const handleCheckAgain = () => {
+        setStatusData(null);
+        reset();
+    };
+
+    if (statusData) {
+        return (
+            <div className="space-y-6">
+                <JoinRequestStatusDisplay data={statusData} onStepSubmitted={refetchStatus} />
+                <div className="flex flex-col gap-3 pt-4 border-t border-gray-200">
+                    <div className="flex gap-4 justify-end">
+                        <Button type="button" variant="secondary" onClick={onBack}>
+                            {t('common.back', 'Back')}
+                        </Button>
+                        <Button type="button" variant="primary" onClick={handleCheckAgain}>
+                            {t('auth.check_again', 'Check Another Request')}
+                        </Button>
+                    </div>
+                    <div className="text-center">
+                        <button
+                            type="button"
+                            onClick={() => navigate(`/${currentLang}/${ROUTE_PATHS.LOGIN}`)}
+                            className="text-sm text-primary-600 hover:text-primary-700 font-medium"
+                        >
+                            {t('auth.back_to_login', 'Back to login')}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="space-y-6">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                <div>
+                    <p className="text-sm text-gray-600 mb-4">
+                        {t('auth.status_check_description', 'Enter your email address or phone number to check the status of your join request.')}
+                    </p>
+                    <FormInput
+                        name="input"
+                        control={control}
+                        label={t('auth.email_or_phone', 'Email or Phone Number')}
+                        type="text"
+                        required
+                        error={errors.input?.message}
+                        placeholder={t('auth.email_or_phone_placeholder', 'Enter email or phone number')}
+                    />
+                </div>
+
+                {statusMutation.error && (
+                    <div className="text-red-600 text-sm">
+                        {(statusMutation.error as { message?: string })?.message ||
+                            t('auth.status_check_error', 'Error checking status. Please try again.')}
+                    </div>
+                )}
+
+                <div className="flex flex-col gap-3 pt-4">
+                    <div className="flex gap-4 justify-end">
+                        <Button type="button" variant="secondary" onClick={onBack} disabled={statusMutation.isPending}>
+                            {t('common.back', 'Back')}
+                        </Button>
+                        <Button type="submit" variant="primary" loading={statusMutation.isPending} disabled={statusMutation.isPending}>
+                            {statusMutation.isPending ? t('common.loading', 'Loading...') : t('auth.check_status', 'Check Status')}
+                        </Button>
+                    </div>
+                    <div className="text-center">
+                        <button
+                            type="button"
+                            onClick={() => navigate(`/${currentLang}/${ROUTE_PATHS.LOGIN}`)}
+                            className="text-sm text-primary-600 hover:text-primary-700 font-medium"
+                        >
+                            {t('auth.back_to_login', 'Back to login')}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    );
+};
+
+export default JoinRequestStatusForm;

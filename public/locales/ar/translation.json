@@ -1,0 +1,86 @@
+{
+    "common": {
+        "welcome": "مرحباً",
+        "logout": "تسجيل الخروج",
+        "login": "تسجيل الدخول",
+        "user": "المستخدم",
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "loading": "جاري التحميل...",
+        "loading_form": "جاري تحميل النموذج...",
+        "back": "رجوع",
+        "required": "هذا الحقل مطلوب",
+        "select": "اختر خياراً",
+        "noOptions": "لا توجد خيارات"
+    },
+    "navbar": {
+        "title": "لوحة الطالب - تلم",
+        "logout": "تسجيل الخروج"
+    },
+    "dateFormat": {
+        "label": "تنسيق التاريخ",
+        "gregorian": "ميلادي",
+        "hijri": "هجري",
+        "hijri_indic": "هجري (أرقام عربية)"
+    },
+    "dashboard": {
+        "title": "لوحة التحكم",
+        "welcome": "مرحباً بك في لوحة الطالب",
+        "comingSoon": "قريباً"
+    },
+    "menu": {
+        "dashboard": "لوحة التحكم",
+        "studyPlan": "خطتي الدراسية",
+        "absences": "غياباتي",
+        "settings": "الإعدادات"
+    },
+    "auth": {
+        "login": "تسجيل الدخول",
+        "email": "البريد الإلكتروني",
+        "email.label": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "password.label": "كلمة المرور",
+        "start_journey": "ابدأ رحلتك",
+        "loginError": "فشل تسجيل الدخول",
+        "login_failed": "فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+        "no_account": "ليس لديك حساب؟",
+        "join_now": "انضم الآن",
+        "check_join_status_hint": "تريد الاستعلام عن حالة طلب انضمامك؟",
+        "check_join_status_click_here": "اضغط هنا",
+        "back_to_login": "العودة لتسجيل الدخول",
+        "register": "التسجيل",
+        "check_join_request_status": "الاستعلام عن حالة طلب الانضمام",
+        "check_again": "الاستعلام عن طلب آخر",
+        "status_check_description": "أدخل بريدك الإلكتروني أو رقم هاتفك للاستعلام عن حالة طلب الانضمام.",
+        "email_or_phone": "البريد الإلكتروني أو رقم الهاتف",
+        "email_or_phone_placeholder": "أدخل البريد الإلكتروني أو رقم الهاتف",
+        "status_check_success": "تم استرجاع الحالة بنجاح",
+        "status_check_error": "خطأ في الاستعلام عن الحالة. يرجى المحاولة مرة أخرى.",
+        "check_status": "الاستعلام عن الحالة",
+        "form_load_error": "خطأ في تحميل نموذج التسجيل. يرجى المحاولة مرة أخرى.",
+        "validation_errors": "يرجى تصحيح الأخطاء التالية:",
+        "registration_error": "خطأ في إرسال التسجيل. يرجى المحاولة مرة أخرى.",
+        "submit_registration": "إرسال التسجيل",
+        "step_submitted": "تم رفع المستندات بنجاح",
+        "step_submit_error": "خطأ في رفع المستندات",
+        "upload_documents": "رفع المستندات",
+        "submit_documents": "إرسال المستندات"
+    },
+    "status": {
+        "pending": "قيد الانتظار",
+        "approved": "موافق عليه",
+        "rejected": "مرفوض",
+        "unknown": "غير معروف",
+        "request_info": "معلومات الطلب",
+        "request_type": "نوع الطلب",
+        "current_phase": "المرحلة الحالية",
+        "current_step": "الخطوة الحالية",
+        "step_name": "اسم الخطوة",
+        "step_type": "نوع الخطوة",
+        "order": "الترتيب",
+        "assigned_to": "معين إلى",
+        "notes": "ملاحظات",
+        "files": "الملفات",
+        "submitted_logs": "سجل الإرسال"
+    }
+}

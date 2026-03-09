@@ -1,0 +1,86 @@
+{
+    "common": {
+        "welcome": "Welcome",
+        "logout": "Logout",
+        "login": "Login",
+        "user": "User",
+        "save": "Save",
+        "cancel": "Cancel",
+        "loading": "Loading...",
+        "loading_form": "Loading form...",
+        "back": "Back",
+        "required": "This field is required",
+        "select": "Select an option",
+        "noOptions": "No options found"
+    },
+    "navbar": {
+        "title": "Tallem Student Dashboard",
+        "logout": "Logout"
+    },
+    "dateFormat": {
+        "label": "Date format",
+        "gregorian": "Gregorian",
+        "hijri": "Hijri",
+        "hijri_indic": "Hijri (Arabic-Indic numerals)"
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "welcome": "Welcome to your student dashboard",
+        "comingSoon": "Coming soon"
+    },
+    "menu": {
+        "dashboard": "Dashboard",
+        "studyPlan": "My Study Plan",
+        "absences": "My Absences",
+        "settings": "Settings"
+    },
+    "auth": {
+        "login": "Login",
+        "email": "Email",
+        "email.label": "Email",
+        "password": "Password",
+        "password.label": "Password",
+        "start_journey": "Start Your Journey",
+        "loginError": "Login failed",
+        "login_failed": "Login failed. Please try again.",
+        "no_account": "Don't have an account?",
+        "join_now": "Join Now",
+        "check_join_status_hint": "Need to check your join request status?",
+        "check_join_status_click_here": "Click here",
+        "back_to_login": "Back to login",
+        "register": "Register",
+        "check_join_request_status": "Check join request status",
+        "check_again": "Check Another Request",
+        "status_check_description": "Enter your email address or phone number to check the status of your join request.",
+        "email_or_phone": "Email or Phone Number",
+        "email_or_phone_placeholder": "Enter email or phone number",
+        "status_check_success": "Status retrieved successfully",
+        "status_check_error": "Error checking status. Please try again.",
+        "check_status": "Check Status",
+        "form_load_error": "Error loading registration form. Please try again.",
+        "validation_errors": "Please fix the following errors:",
+        "registration_error": "Error submitting registration. Please try again.",
+        "submit_registration": "Submit Registration",
+        "step_submitted": "Documents submitted successfully",
+        "step_submit_error": "Error submitting documents",
+        "upload_documents": "Upload Documents",
+        "submit_documents": "Submit Documents"
+    },
+    "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "unknown": "Unknown",
+        "request_info": "Request Information",
+        "request_type": "Request Type",
+        "current_phase": "Current Phase",
+        "current_step": "Current Step",
+        "step_name": "Step Name",
+        "step_type": "Step Type",
+        "order": "Order",
+        "assigned_to": "Assigned To",
+        "notes": "Notes",
+        "files": "Files",
+        "submitted_logs": "Submitted Logs"
+    }
+}
