@@ -14,3 +14,8 @@ export { default as BuildingIcon } from './BuildingIcon';
 export { default as ChevronRightIcon } from './ChevronRightIcon';
 export { default as EditIcon } from './EditIcon';
 export { default as TrashIcon } from './TrashIcon';
+export { default as SearchIcon } from './SearchIcon';
+export { default as RefreshIcon } from './RefreshIcon';
+export { default as DocumentIcon } from './DocumentIcon';
+export { default as DownloadIcon } from './DownloadIcon';
+export { default as ShareIcon } from './ShareIcon';

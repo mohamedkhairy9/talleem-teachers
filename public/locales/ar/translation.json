@@ -22,7 +22,10 @@
         "previous": "السابق",
         "next": "التالي",
         "paginationRange": "عرض {{start}} إلى {{end}} من {{total}} نتيجة",
-        "paginationPage": "صفحة {{current}} من {{total}}"
+        "paginationPage": "صفحة {{current}} من {{total}}",
+        "all": "الكل",
+        "viewImage": "عرض الصورة",
+        "close": "إغلاق"
     },
     "navbar": {
         "title": "لوحة الطالب - تلم",
@@ -44,6 +47,7 @@
         "studyPlan": "خطتي الدراسية",
         "absences": "غياباتي",
         "warnings": "تنبيهاتي",
+        "certificates": "شهاداتي",
         "settings": "الإعدادات"
     },
     "warning": {
@@ -60,6 +64,23 @@
         "reasonLabel": "السبب :",
         "noWarnings": "لا توجد تنبيهات",
         "loadError": "خطأ في تحميل التنبيهات. يرجى المحاولة مرة أخرى."
+    },
+    "certificate": {
+        "listTitle": "شهاداتي",
+        "listDescription": "عرض وتحميل شهاداتك",
+        "searchPlaceholder": "البحث عن شهادة...",
+        "filterResults": "تصفية النتائج",
+        "reset": "إعادة تعيين",
+        "issuingAuthority": "الجهة المصدرة",
+        "timePeriod": "الفترة الزمنية",
+        "certificateType": "نوع الشهادة",
+        "issuedBy": "صادرة عن",
+        "issuedDate": "تاريخ الإصدار",
+        "download": "تحميل الشهادة",
+        "share": "مشاركة",
+        "noCertificates": "لا توجد شهادات",
+        "noMatchingCertificates": "لا توجد شهادات تطابق التصفية",
+        "loadError": "خطأ في تحميل الشهادات. يرجى المحاولة مرة أخرى."
     },
     "auth": {
         "login": "تسجيل الدخول",

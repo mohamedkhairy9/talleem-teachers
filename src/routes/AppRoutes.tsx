@@ -8,6 +8,7 @@ import { DEFAULT_LANG } from '@/i18n';
 import LoginPage from '@/pages/LoginPage';
 import RegistrationPage from '@/pages/RegistrationPage';
 import WarningsPage from '@/pages/WarningsPage';
+import CertificatesPage from '@/pages/CertificatesPage';
 
 const AppRoutes: React.FC = () => (
     <Routes>
@@ -28,6 +29,7 @@ const AppRoutes: React.FC = () => (
             >
                 <Route index element={<WarningsPage />} />
                 <Route path={ROUTE_PATHS.WARNINGS} element={<WarningsPage />} />
+                <Route path={ROUTE_PATHS.CERTIFICATES} element={<CertificatesPage />} />
             </Route>
         </Route>
 

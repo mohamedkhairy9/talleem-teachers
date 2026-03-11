@@ -5,6 +5,7 @@ export const ROUTE_PATHS = {
     STUDY_PLAN: 'study-plan',
     ABSENCES: 'absences',
     WARNINGS: 'warnings',
+    CERTIFICATES: 'certificates',
     SETTINGS: 'settings',
     UNAUTHORIZED: 'unauthorized',
 } as const;
@@ -14,5 +15,6 @@ export const ROUTE_LABELS = {
     STUDY_PLAN: 'My Study Plan',
     ABSENCES: 'My Absences',
     WARNINGS: 'My Warnings',
+    CERTIFICATES: 'My Certificates',
     SETTINGS: 'Settings',
 } as const;

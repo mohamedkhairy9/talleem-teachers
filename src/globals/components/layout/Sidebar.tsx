@@ -11,6 +11,7 @@ import {
     BookIcon,
     CalendarIcon,
     AlertTriangleIcon,
+    DocumentIcon,
     SettingsIcon,
     LogoutIcon
 } from '@/globals/icons';
@@ -26,6 +27,7 @@ const iconMap: Record<string, React.ComponentType<{ width?: number; height?: num
     BookIcon,
     CalendarIcon,
     AlertTriangleIcon,
+    DocumentIcon,
     SettingsIcon
 };
 

@@ -6,6 +6,7 @@ import { ROUTE_PATHS } from './routes.config';
  */
 export const STUDENT_MENU_ITEMS: MenuItem[] = [
     { path: ROUTE_PATHS.WARNINGS, labelKey: 'menu.warnings', icon: 'AlertTriangleIcon' },
+    { path: ROUTE_PATHS.CERTIFICATES, labelKey: 'menu.certificates', icon: 'DocumentIcon' },
 ];
 
 export const getMenuItems = (): MenuItem[] => STUDENT_MENU_ITEMS;

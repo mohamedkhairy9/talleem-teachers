@@ -22,7 +22,10 @@
         "previous": "Previous",
         "next": "Next",
         "paginationRange": "Showing {{start}} to {{end}} of {{total}} results",
-        "paginationPage": "Page {{current}} of {{total}}"
+        "paginationPage": "Page {{current}} of {{total}}",
+        "all": "All",
+        "viewImage": "View image",
+        "close": "Close"
     },
     "navbar": {
         "title": "Tallem Student Dashboard",
@@ -44,6 +47,7 @@
         "studyPlan": "My Study Plan",
         "absences": "My Absences",
         "warnings": "My Warnings",
+        "certificates": "My Certificates",
         "settings": "Settings"
     },
     "warning": {
@@ -60,6 +64,23 @@
         "reasonLabel": "Reason:",
         "noWarnings": "No warnings found",
         "loadError": "Error loading warnings. Please try again."
+    },
+    "certificate": {
+        "listTitle": "My Certificates",
+        "listDescription": "View and download your certificates",
+        "searchPlaceholder": "Search for certificate...",
+        "filterResults": "Filter Results",
+        "reset": "Reset",
+        "issuingAuthority": "Issuing Authority",
+        "timePeriod": "Time Period",
+        "certificateType": "Certificate Type",
+        "issuedBy": "Issued by",
+        "issuedDate": "Issued date",
+        "download": "Download Certificate",
+        "share": "Share",
+        "noCertificates": "No certificates found",
+        "noMatchingCertificates": "No certificates match your filters",
+        "loadError": "Error loading certificates. Please try again."
     },
     "auth": {
         "login": "Login",

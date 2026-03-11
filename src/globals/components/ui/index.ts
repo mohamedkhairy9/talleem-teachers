@@ -5,3 +5,5 @@ export { default as PageHeader } from './PageHeader';
 export type { PageHeaderAction, PageHeaderBadge } from './PageHeader';
 export { default as DateCell } from './DateCell';
 export type { DateCellProps } from './DateCell';
+export { default as ImageWithViewer } from './ImageWithViewer';
+export type { ImageWithViewerProps } from './ImageWithViewer';
