@@ -53,3 +53,31 @@ export function normalizeDate(dateStr: string): string {
     if (isNaN(date.getTime())) return dateStr;
     return date.toISOString().split('T')[0];
 }
+
+/** Time at end of display string: HH:MM or HH:MM:SS (ASCII or Arabic numerals) */
+const TIME_AT_END_REGEX = /\s+([\d\u0660-\u0669]{1,2}:[\d\u0660-\u0669]{2}(?::[\d\u0660-\u0669]{2})?)\s*$/;
+
+export function formatTimePart(timeStr: string | undefined): string {
+    if (!timeStr) return '-';
+    const parts = timeStr.split(':');
+    if (parts.length >= 2) return `${parts[0].trim()}:${parts[1].trim()}`;
+    return timeStr;
+}
+
+/**
+ * Split a date value into date line and time line for two-line table display.
+ */
+export function getDateAndTimeLines(
+    value: AppDate | string | Date | null | undefined,
+    format?: DateFormatPreference
+): { dateLine: string; timeLine: string } {
+    const displayStr = getDisplayDate(value, format);
+    if (!displayStr || displayStr === '-') return { dateLine: '-', timeLine: '-' };
+    const timeMatch = displayStr.match(TIME_AT_END_REGEX);
+    if (timeMatch) {
+        const timePart = timeMatch[1];
+        const datePart = displayStr.slice(0, timeMatch.index).trim();
+        return { dateLine: datePart || '-', timeLine: formatTimePart(timePart) };
+    }
+    return { dateLine: displayStr, timeLine: '-' };
+}

@@ -7,10 +7,7 @@ import LanguageRouteWrapper from '@/utils/components/LanguageRouteWrapper';
 import { DEFAULT_LANG } from '@/i18n';
 import LoginPage from '@/pages/LoginPage';
 import RegistrationPage from '@/pages/RegistrationPage';
-import DashboardPage from '@/pages/DashboardPage';
-import StudyPlanPage from '@/pages/StudyPlanPage';
-import AbsencesPage from '@/pages/AbsencesPage';
-import SettingsPage from '@/pages/SettingsPage';
+import WarningsPage from '@/pages/WarningsPage';
 
 const AppRoutes: React.FC = () => (
     <Routes>
@@ -29,11 +26,8 @@ const AppRoutes: React.FC = () => (
                     </ProtectedRoute>
                 }
             >
-                <Route index element={<DashboardPage />} />
-                <Route path={ROUTE_PATHS.DASHBOARD} element={<DashboardPage />} />
-                <Route path={ROUTE_PATHS.STUDY_PLAN} element={<StudyPlanPage />} />
-                <Route path={ROUTE_PATHS.ABSENCES} element={<AbsencesPage />} />
-                <Route path={ROUTE_PATHS.SETTINGS} element={<SettingsPage />} />
+                <Route index element={<WarningsPage />} />
+                <Route path={ROUTE_PATHS.WARNINGS} element={<WarningsPage />} />
             </Route>
         </Route>
 

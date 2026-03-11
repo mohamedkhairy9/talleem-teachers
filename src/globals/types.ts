@@ -57,7 +57,7 @@ export interface ApiError {
 }
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-    variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+    variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
     size?: 'sm' | 'md' | 'lg';
     loading?: boolean;
     children: React.ReactNode;
@@ -123,6 +123,46 @@ export interface ErrorBoundaryProps {
 export interface ErrorBoundaryState {
     hasError: boolean;
     error: Error | null;
+}
+
+// Table Components
+export interface TableColumn<T = unknown> {
+    header: string;
+    accessor?: string | ((row: T) => React.ReactNode);
+    cell?: (row: T) => React.ReactNode;
+    cellClassName?: string;
+    minWidth?: number | string;
+}
+
+export interface TableActionButtons<T = unknown> {
+    showView?: boolean;
+    showEdit?: boolean;
+    showDelete?: boolean;
+    onView?: (row: T) => void;
+    onEdit?: (row: T) => void;
+    onDelete?: (row: T) => void;
+    isDeleting?: boolean;
+    getRowId?: (row: T) => number | string;
+}
+
+export interface TableProps<T = unknown> {
+    columns?: TableColumn<T>[];
+    data?: T[];
+    loading?: boolean;
+    emptyMessage?: string;
+    className?: string;
+    scrollable?: boolean;
+    actionButtons?: TableActionButtons<T>;
+}
+
+export interface PaginationProps {
+    currentPage?: number;
+    totalPages?: number;
+    perPage?: number;
+    total?: number;
+    onPageChange: (page: number) => void;
+    onPerPageChange?: (perPage: number) => void;
+    className?: string;
 }
 
 export interface IconBaseProps extends React.SVGProps<SVGSVGElement> {

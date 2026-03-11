@@ -12,4 +12,7 @@ export const API_ENDPOINTS = {
         REFRESH: '/customer-refresh-token',
         CHANGE_PASSWORD: '/customer-change-password',
     },
+    STUDENT: {
+        WARNINGS: '/me/warnings',
+    },
 } as const;

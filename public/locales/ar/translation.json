@@ -11,7 +11,18 @@
         "back": "رجوع",
         "required": "هذا الحقل مطلوب",
         "select": "اختر خياراً",
-        "noOptions": "لا توجد خيارات"
+        "noOptions": "لا توجد خيارات",
+        "not_available": "غير متوفر",
+        "active": "نشط",
+        "inactive": "غير نشط",
+        "actions": "الإجراءات",
+        "view": "عرض",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "previous": "السابق",
+        "next": "التالي",
+        "paginationRange": "عرض {{start}} إلى {{end}} من {{total}} نتيجة",
+        "paginationPage": "صفحة {{current}} من {{total}}"
     },
     "navbar": {
         "title": "لوحة الطالب - تلم",
@@ -32,7 +43,23 @@
         "dashboard": "لوحة التحكم",
         "studyPlan": "خطتي الدراسية",
         "absences": "غياباتي",
+        "warnings": "تنبيهاتي",
         "settings": "الإعدادات"
+    },
+    "warning": {
+        "listTitle": "تنبيهاتي",
+        "listDescription": "عرض تنبيهاتك وملاحظات المتابعة",
+        "date": "التاريخ",
+        "warningReason": "سبب التنبيه",
+        "branch": "الفرع / الموقع",
+        "note": "الملاحظة",
+        "status": "الحالة",
+        "createdBy": "أنشئ بواسطة",
+        "updatedAt": "تاريخ التحديث",
+        "updatedBy": "حدث بواسطة",
+        "reasonLabel": "السبب :",
+        "noWarnings": "لا توجد تنبيهات",
+        "loadError": "خطأ في تحميل التنبيهات. يرجى المحاولة مرة أخرى."
     },
     "auth": {
         "login": "تسجيل الدخول",

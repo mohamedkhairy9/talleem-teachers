@@ -11,7 +11,18 @@
         "back": "Back",
         "required": "This field is required",
         "select": "Select an option",
-        "noOptions": "No options found"
+        "noOptions": "No options found",
+        "not_available": "N/A",
+        "active": "Active",
+        "inactive": "Inactive",
+        "actions": "Actions",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "previous": "Previous",
+        "next": "Next",
+        "paginationRange": "Showing {{start}} to {{end}} of {{total}} results",
+        "paginationPage": "Page {{current}} of {{total}}"
     },
     "navbar": {
         "title": "Tallem Student Dashboard",
@@ -32,7 +43,23 @@
         "dashboard": "Dashboard",
         "studyPlan": "My Study Plan",
         "absences": "My Absences",
+        "warnings": "My Warnings",
         "settings": "Settings"
+    },
+    "warning": {
+        "listTitle": "My Warnings",
+        "listDescription": "View your warnings and follow-up notes",
+        "date": "Date",
+        "warningReason": "Warning Reason",
+        "branch": "Branch / Location",
+        "note": "Note",
+        "status": "Status",
+        "createdBy": "Created By",
+        "updatedAt": "Updated At",
+        "updatedBy": "Updated By",
+        "reasonLabel": "Reason:",
+        "noWarnings": "No warnings found",
+        "loadError": "Error loading warnings. Please try again."
     },
     "auth": {
         "login": "Login",
