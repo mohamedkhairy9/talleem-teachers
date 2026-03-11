@@ -19,3 +19,6 @@ export { default as RefreshIcon } from './RefreshIcon';
 export { default as DocumentIcon } from './DocumentIcon';
 export { default as DownloadIcon } from './DownloadIcon';
 export { default as ShareIcon } from './ShareIcon';
+export { default as MoreVerticalIcon } from './MoreVerticalIcon';
+export { default as UsersIcon } from './UsersIcon';
+export { default as CameraIcon } from './CameraIcon';

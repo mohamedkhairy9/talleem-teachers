@@ -15,5 +15,6 @@ export const API_ENDPOINTS = {
     STUDENT: {
         WARNINGS: '/me/warnings',
         MY_CERTIFICATES: '/student/my-certificates',
+        ABSENCES: '/student-absences',
     },
 } as const;

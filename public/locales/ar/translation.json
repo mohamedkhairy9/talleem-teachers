@@ -25,7 +25,8 @@
         "paginationPage": "صفحة {{current}} من {{total}}",
         "all": "الكل",
         "viewImage": "عرض الصورة",
-        "close": "إغلاق"
+        "close": "إغلاق",
+        "options": "خيارات"
     },
     "navbar": {
         "title": "لوحة الطالب - تلم",
@@ -81,6 +82,20 @@
         "noCertificates": "لا توجد شهادات",
         "noMatchingCertificates": "لا توجد شهادات تطابق التصفية",
         "loadError": "خطأ في تحميل الشهادات. يرجى المحاولة مرة أخرى."
+    },
+    "absence": {
+        "listTitle": "غياباتي",
+        "listDescription": "عرض سجل غياباتك وإحصائياتها",
+        "withoutExcuse": "غياب بدون عذر",
+        "totalAbsences": "إجمالي الغياب",
+        "days": "أيام",
+        "withExcuse": "غياب بعذر",
+        "halaqa": "الحلقة",
+        "noAbsences": "لا توجد غيابات",
+        "loadError": "خطأ في تحميل الغيابات. يرجى المحاولة مرة أخرى.",
+        "filterByType": "تصفية حسب النوع",
+        "filterAll": "الكل",
+        "forceMajeure": "قوة قاهرة"
     },
     "auth": {
         "login": "تسجيل الدخول",

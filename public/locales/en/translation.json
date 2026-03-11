@@ -25,7 +25,8 @@
         "paginationPage": "Page {{current}} of {{total}}",
         "all": "All",
         "viewImage": "View image",
-        "close": "Close"
+        "close": "Close",
+        "options": "Options"
     },
     "navbar": {
         "title": "Tallem Student Dashboard",
@@ -81,6 +82,20 @@
         "noCertificates": "No certificates found",
         "noMatchingCertificates": "No certificates match your filters",
         "loadError": "Error loading certificates. Please try again."
+    },
+    "absence": {
+        "listTitle": "My Absences",
+        "listDescription": "View your absence records and statistics",
+        "withoutExcuse": "Absence without excuse",
+        "totalAbsences": "Total Absences",
+        "days": "days",
+        "withExcuse": "Absence with excuse",
+        "halaqa": "Halaqa",
+        "noAbsences": "No absences found",
+        "loadError": "Error loading absences. Please try again.",
+        "filterByType": "Filter by type",
+        "filterAll": "All",
+        "forceMajeure": "Force majeure"
     },
     "auth": {
         "login": "Login",
