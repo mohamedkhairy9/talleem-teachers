@@ -20,7 +20,7 @@ export const useSubmitJoinRequest = () => {
 /** Check join request status */
 export const useCheckJoinRequestStatus = () => {
     return useMutation({
-        mutationFn: (data: { email?: string; national_id?: string }) =>
+        mutationFn: (data: { request_number: number | string }) =>
             registrationService.checkJoinRequestStatus(data)
     });
 };

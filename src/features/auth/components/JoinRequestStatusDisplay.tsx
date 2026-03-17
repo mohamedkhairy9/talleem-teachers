@@ -13,23 +13,26 @@ export interface FormInputDefinition {
     required?: boolean;
 }
 
+type Bilingual = string | { en?: string; ar?: string };
+
 export interface JoinRequestStatusData {
     id: number;
-    request_type: string;
+    request_type: Bilingual;
     status: number;
-    current_phase: string | { en: string; ar: string };
+    current_phase: Bilingual;
     current_step: {
         id: number;
-        name: string | { en: string; ar: string };
+        name: Bilingual;
         order: number;
         step_type: string;
-        assigned_to_type: string;
-        assigned_to_id: number;
-        form_inputs?: FormInputDefinition[];
+        assigned_to_type?: string;
+        assigned_to_id?: number;
+        assigned_to?: { id: number; name: string } | Bilingual;
+        form_inputs?: FormInputDefinition[] | null;
     };
     submitted_logs: Array<{
         step_id: number;
-        step_name: string | { en: string; ar: string };
+        step_name: Bilingual;
         status: number;
         notes: string | null;
         form_data?: Record<string, unknown>;
@@ -73,9 +76,13 @@ const JoinRequestStatusDisplay: React.FC<JoinRequestStatusDisplayProps> = ({ dat
         defaultValues: uploadDefaultValues
     });
 
-    const getBilingualText = (obj: string | { en: string; ar: string }) => {
+    const getBilingualText = (obj: Bilingual | null | undefined): string => {
+        if (obj == null) return '';
         if (typeof obj === 'string') return obj;
-        return currentLang === 'ar' ? (obj as { en: string; ar: string }).ar : (obj as { en: string; ar: string }).en;
+        const o = obj as { en?: string; ar?: string };
+        if (currentLang === 'ar' && o.ar) return o.ar;
+        if (o.en) return o.en;
+        return o.ar ?? '';
     };
 
     const onSubmitUploadStep = (values: Record<string, File | File[] | null>) => {
@@ -128,7 +135,7 @@ const JoinRequestStatusDisplay: React.FC<JoinRequestStatusDisplayProps> = ({ dat
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <div>
                         <p className="text-sm font-medium text-gray-700 mb-1">{t('status.request_type', 'Request Type')}</p>
-                        <p className="text-gray-900">{data.request_type}</p>
+                        <p className="text-gray-900">{getBilingualText(data.request_type)}</p>
                     </div>
                     <div>
                         <p className="text-sm font-medium text-gray-700 mb-1">{t('status.current_phase', 'Current Phase')}</p>
@@ -150,12 +157,16 @@ const JoinRequestStatusDisplay: React.FC<JoinRequestStatusDisplayProps> = ({ dat
                             <p className="text-gray-900 capitalize">{data.current_step.step_type}</p>
                         </div>
                         <div>
-                            <p className="text-sm font-medium text-gray-700 mb-1">{t('status.order', 'Order')}</p>
-                            <p className="text-gray-900">{data.current_step.order}</p>
-                        </div>
-                        <div>
                             <p className="text-sm font-medium text-gray-700 mb-1">{t('status.assigned_to', 'Assigned To')}</p>
-                            <p className="text-gray-900 capitalize">{data.current_step.assigned_to_type} ({data.current_step.assigned_to_id})</p>
+                            <p className="text-gray-900 capitalize">
+                                {data.current_step.assigned_to != null
+                                    ? typeof data.current_step.assigned_to === 'object' && 'name' in data.current_step.assigned_to
+                                        ? String((data.current_step.assigned_to as { name: string }).name)
+                                        : getBilingualText(data.current_step.assigned_to as Bilingual)
+                                    : data.current_step.assigned_to_type != null
+                                        ? `${data.current_step.assigned_to_type}${data.current_step.assigned_to_id != null ? ` (${data.current_step.assigned_to_id})` : ''}`
+                                        : '-'}
+                            </p>
                         </div>
                     </div>
 

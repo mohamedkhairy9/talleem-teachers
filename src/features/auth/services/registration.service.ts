@@ -32,8 +32,8 @@ export const registrationService = {
         });
     },
 
-    /** Check join request status by email or national_id */
-    checkJoinRequestStatus: async (data: { email?: string; national_id?: string }): Promise<unknown> => {
+    /** Check join request status by request_number */
+    checkJoinRequestStatus: async (data: { request_number: number | string }): Promise<unknown> => {
         return axiosInstance.post('/join-request/status', data);
     },
 

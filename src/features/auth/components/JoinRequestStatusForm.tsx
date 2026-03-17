@@ -15,14 +15,14 @@ interface JoinRequestStatusFormProps {
 }
 
 const statusCheckSchema = yup.object({
-    input: yup
+    request_number: yup
         .string()
-        .required('Email or phone number is required')
-        .min(3, 'Please enter a valid email or phone number')
+        .required('Request number is required')
+        .matches(/^\d+$/, 'Request number must contain only digits')
 });
 
 interface StatusCheckFormData {
-    input: string;
+    request_number: string;
 }
 
 const JoinRequestStatusForm: React.FC<JoinRequestStatusFormProps> = ({ onBack }) => {
@@ -41,18 +41,12 @@ const JoinRequestStatusForm: React.FC<JoinRequestStatusFormProps> = ({ onBack })
         reset
     } = useFormWithValidation<StatusCheckFormData>({
         schema: statusCheckSchema,
-        defaultValues: { input: '' }
+        defaultValues: { request_number: '' }
     });
-
-    const detectInputType = (input: string): { email?: string; national_id?: string } => {
-        if (input.includes('@')) return { email: input };
-        return { national_id: input };
-    };
 
     const refetchStatus = () => {
         if (!lastCheckInput.trim()) return;
-        const requestData = detectInputType(lastCheckInput.trim());
-        statusMutation.mutate(requestData, {
+        statusMutation.mutate({ request_number: lastCheckInput.trim() }, {
             onSuccess: (response: unknown) => {
                 const res = response as { data?: JoinRequestStatusData };
                 setStatusData((res?.data ?? res) as JoinRequestStatusData);
@@ -61,11 +55,10 @@ const JoinRequestStatusForm: React.FC<JoinRequestStatusFormProps> = ({ onBack })
     };
 
     const onSubmit = async (data: StatusCheckFormData) => {
-        const input = data.input.trim();
-        setLastCheckInput(input);
-        const requestData = detectInputType(input);
+        const requestNumber = data.request_number.trim();
+        setLastCheckInput(requestNumber);
 
-        statusMutation.mutate(requestData, {
+        statusMutation.mutate({ request_number: requestNumber }, {
             onSuccess: (response: unknown) => {
                 const res = response as { data?: JoinRequestStatusData };
                 setStatusData((res?.data ?? res) as JoinRequestStatusData);
@@ -116,22 +109,24 @@ const JoinRequestStatusForm: React.FC<JoinRequestStatusFormProps> = ({ onBack })
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <div>
                     <p className="text-sm text-gray-600 mb-4">
-                        {t('auth.status_check_description', 'Enter your email address or phone number to check the status of your join request.')}
+                        {t('auth.status_check_description', 'Enter your request number to check the status of your join request.')}
                     </p>
                     <FormInput
-                        name="input"
+                        name="request_number"
                         control={control}
-                        label={t('auth.email_or_phone', 'Email or Phone Number')}
+                        label={t('auth.request_number', 'Request number')}
                         type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
                         required
-                        error={errors.input?.message}
-                        placeholder={t('auth.email_or_phone_placeholder', 'Enter email or phone number')}
+                        error={errors.request_number?.message}
+                        placeholder={t('auth.request_number_placeholder', 'Enter request number')}
                     />
                 </div>
 
                 {statusMutation.error && (
                     <div className="text-red-600 text-sm">
-                        {(statusMutation.error as { message?: string })?.message ||
+                        {(statusMutation.error as { message?: string })?.message ??
                             t('auth.status_check_error', 'Error checking status. Please try again.')}
                     </div>
                 )}
