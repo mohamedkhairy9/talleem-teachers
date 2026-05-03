@@ -24,8 +24,8 @@ export default defineConfig({
                 changeOrigin: true,
                 secure: true,
                 rewrite: (path) => {
-                    if (path.startsWith('/api/front')) return path;
-                    return path.replace(/^\/api/, '/api/front');
+                    if (path.startsWith('/api/v1/front')) return path;
+                    return path.replace(/^\/api/, '/api/v1/front');
                 },
                 configure: (proxy, _options) => {
                     proxy.on('error', (err, _req, _res) => {
