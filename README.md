@@ -1,42 +1,33 @@
 # Tallem Student Dashboard
 
-Student-only dashboard with the same UI, layout, and tooling as the main Tallem users dashboard. No roles or permissions — single “student” experience.
+Student-only dashboard built with React 19, JavaScript/JSX, and Vite 7.
 
 ## Stack
 
-- **React 19** + **TypeScript** + **Vite 7**
-- **Tailwind CSS 4**
-- **React Router 7** (with `/:lang/` for i18n)
-- **React Query**, **Zustand**, **react-hook-form** + **yup**
-- **i18next** (ar/en), same locale path and keys pattern
-- Same **date format** preference (Gregorian / Hijri / Hijri Arabic-Indic) stored in Zustand
-- Same **API** proxy and config (e.g. `/api/front`), different cookie keys so sessions don’t clash with the users dashboard
+- React 19 + JavaScript/JSX + Vite 7
+- Tailwind CSS 4
+- React Router 7 with `/:lang/` language routes
+- React Query, Zustand, react-hook-form, and yup
+- i18next with Arabic and English locales
 
 ## Structure
 
-- `src/api` – axios instance, config, query client
-- `src/config` – routes and **student** menu (dashboard, study plan, absences, settings)
-- `src/globals` – types, layout (Layout, Navbar, Sidebar), UI (Button, Input, Loader, ErrorBoundary), forms (FormInput), icons
-- `src/features/auth` – login form, auth service, `useLoginMutation` / `useLogoutMutation`
-- `src/pages` – Login, Dashboard, Study Plan, Absences, Settings (placeholders where needed)
-- `src/routes` – `AppRoutes`, `ProtectedRoute` (auth only, no role checks)
-- `src/stores` – auth, language, date format (same shape as users dashboard, different storage keys)
-- `src/utils` – cookies (student-specific keys), `useLocale`, `useLanguagePath`, `dateFormatter`, `useFormWithValidation`
+- `src/api`: axios instance, API config, query client
+- `src/config`: route, menu, and pagination config
+- `src/globals`: shared layout, UI primitives, forms, tables, icons
+- `src/features/auth`: login and join-request flows
+- `src/features/absences`, `warnings`, `certificates`: feature services, hooks, and components
+- `src/pages`: page shells that compose feature UIs
+- `src/routes`: app routing and auth guard
+- `src/stores`: auth, language, and date-format Zustand stores
+- `src/utils`: cookies, localization helpers, date formatting, and form helpers
 
 ## Scripts
 
-- `npm run dev` – dev server on **port 5174**
-- `npm run build` – type-check + production build
-- `npm run preview` – preview production build
-
-## Assets
-
-- Placeholder images are under `src/assets/images/` (logo, side logo, bg-layer). Replace with real assets from the main dashboard or your design (e.g. copy from `tallem-users-dashboard/src/assets/images/`).
-- Fonts: CSS references `/src/assets/fonts/` (Cairo, Inter, Hacen). Copy the same font files from the users dashboard if you want identical typography.
-
-## Locales
-
-- `public/locales/en/translation.json` and `public/locales/ar/translation.json` with common, navbar, dateFormat, dashboard, menu, auth keys.
+- `npm run dev`: start the dev server on port `5174`
+- `npm run build`: create a production build
+- `npm run lint`: run ESLint
+- `npm run preview`: preview the production build
 
 ## Running
 
@@ -45,4 +36,4 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5174`. Use the same backend (e.g. customer-login) if applicable; cookie names are prefixed with `tallem_student_dashboard_` so student and staff sessions stay separate.
+Open `http://localhost:5174`.
